@@ -17,6 +17,8 @@ python python/autoencoder.py --architecture deep
 
 Use `--data /path/to/input.mat` to override the default input and `--output /path/to/output` to change output location. Outputs go to `generated/` by default, separately named by architecture. PCA prints reconstruction metrics; autoencoders save per-seed metrics, summaries, embeddings and training plots. The source shallow script uses Adam (learning rate 0.001), batch size 256, maximum 300 epochs, patience 30, float64, seeds 42–46, ReLU in hidden layers and chronological 21,598/2,700/2,700 splits. Normalization uses training means and sample standard deviations. Best validation MSE selects the checkpoint. The reconstructed linear and deep variants assume these same settings, with architecture widths from the report; verify against the original runs.
 
+During the original experiments, the three autoencoder architectures were implemented by modifying a single Python training script. For reproducibility, these architectures have been consolidated into one configurable script. The original experimental results are provided separately. The consolidated implementation has not been independently rerun to verify exact numerical agreement with the reported results.
+
 ## MATLAB analysis
 Requires MATLAB and Statistics and Machine Learning Toolbox (`knnsearch`, `pdist2`). The external repository is https://github.com/aylwardmaya/UMAP-analysis . Obtain access to its code and authorized data, follow its setup instructions, and construct the aligned manifold objects for PCA, shallow/deep AE, t-SNE and UMAP. Exact external revision, t-SNE/UMAP settings, AE seed selected for the geometric analysis, and input normalization used for the original neighborhood analysis need confirmation.
 
